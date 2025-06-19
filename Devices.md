@@ -9,7 +9,7 @@ While "argument mode" is enabled and the computer is freshly booted it will sear
 When in this state the Serial device awaits a newline terminated string of arguments, once it receives a newline the arguments are parsed out, queued as key vectors on the computer, and the computers execution is resumed.
 
 ## Screen
-This implements the Varvara standard [Screen](https://wiki.xxiivv.com/site/varvara.html#screen) and [Mouse](https://wiki.xxiivv.com/site/varvara.html#mouse) devices, at the fixed Varvara locations. Due to a limitation the Screen device does not have its vector queued at a consistent 60Hz, instead it has three vector bursts queued at a rate of 20Hz (tied to game tick rate).
+This implements the Varvara standard [Screen](https://wiki.xxiivv.com/site/varvara.html#screen), [Controller](https://wiki.xxiivv.com/site/varvara.html#controller) (no _controller_ support yet), and [Mouse](https://wiki.xxiivv.com/site/varvara.html#mouse) devices, at the fixed Varvara locations. Due to a limitation the Screen device does not have its vector queued at a consistent 60Hz, instead it has three vector bursts queued at a rate of 20Hz (tied to game tick rate).
 
 ## Datetime
 This implements the Varvara standard [Datetime](https://wiki.xxiivv.com/site/varvara.html#datetime) device.
