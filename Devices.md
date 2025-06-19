@@ -1,6 +1,13 @@
 ## Serial
 This implements the Varvara standard [Console](https://wiki.xxiivv.com/site/varvara.html#console) device with some special behaviors for arguments (see TODO). Writing to the `Serial/write` port will send one byte of data to the connected serial peer, this peer can be another Serial device connected to another computer for networking, a Serial terminal for user I/O, or an Infuser for crafting. It's also relatively simple to mod in new serial peers (see TODO). When this device receives bytes from a connected serial peer it will queue the `Serial/vector*` vector.
 
+### Arguments
+Some programs are designed to take console based arguments. This mod supports this via "argument mode," there is a switch in the computer GUI to enable it.
+
+While "argument mode" is enabled and the computer is freshly booted it will search for a Serial device mounted at the standard Varvara location (0x10), if found it will send this sequence (`\0\n\nARGS?>\5`) of characters. For automation, look for the `\5` (ENQuire ASCII character).
+
+When in this state the Serial device awaits a newline terminated string of arguments, once it receives a newline the arguments are parsed out, queued as key vectors on the computer, and the computers execution is resumed.
+
 ## Screen
 This implements the Varvara standard [Screen](https://wiki.xxiivv.com/site/varvara.html#screen) and [Mouse](https://wiki.xxiivv.com/site/varvara.html#mouse) devices, at the fixed Varvara locations. Due to a limitation the Screen device does not have its vector queued at a consistent 60Hz, instead it has three vector bursts queued at a rate of 20Hz (tied to game tick rate).
 
