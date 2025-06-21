@@ -26,7 +26,7 @@ A standard Varvara configuration is:
 |50|Audio Ch3|
 |60|Audio Ch4|
 |70||
-|80|Controller (N/A)|
+|80|Controller (part of Screen)|
 |90|Mouse (part of Screen)|
 |a0|File|
 |b0|File|
