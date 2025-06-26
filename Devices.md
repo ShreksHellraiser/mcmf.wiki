@@ -3,6 +3,8 @@ UXN uses a modular system of devices, the computer has 16 available device ports
 This mod however does not force you to use the varvara standard layout, instead devices can be arbitrarily attached at whichever device port you want, and in whatever quantity you want.
 
 ## Serial
+`|10 @Console/vector $2 &read $5 &type $1 &write $1 &error $1`
+
 This implements the Varvara standard [Console](https://wiki.xxiivv.com/site/varvara.html#console) device with some special behaviors for arguments (see TODO). Writing to the `Serial/write` port will send one byte of data to the connected serial peer, this peer can be another Serial device connected to another computer for networking, a Serial terminal for user I/O, or an Infuser for crafting. It's also relatively simple to mod in new serial peers (see TODO). When this device receives bytes from a connected serial peer it will queue the `Serial/vector*` vector.
 
 ### Arguments
