@@ -1,3 +1,7 @@
+UXN uses a modular system of devices, the computer has 16 available device ports which devices can be inserted into. The [Varvara](https://wiki.xxiivv.com/site/varvara.html) spec includes a suggested configuration of devices.
+
+This mod however does not force you to use the varvara standard layout, instead devices can be arbitrarily attached at whichever device port you want, and in whatever quantity you want.
+
 ## Serial
 This implements the Varvara standard [Console](https://wiki.xxiivv.com/site/varvara.html#console) device with some special behaviors for arguments (see TODO). Writing to the `Serial/write` port will send one byte of data to the connected serial peer, this peer can be another Serial device connected to another computer for networking, a Serial terminal for user I/O, or an Infuser for crafting. It's also relatively simple to mod in new serial peers (see TODO). When this device receives bytes from a connected serial peer it will queue the `Serial/vector*` vector.
 
@@ -15,19 +19,19 @@ This implements the Varvara standard [Screen](https://wiki.xxiivv.com/site/varva
 This implements the Varvara standard [Datetime](https://wiki.xxiivv.com/site/varvara.html#datetime) device.
 
 ## Redstone
-|Port|Function|
-|---|---|
-|.0|vector*|
-|.1||
-|.2|front|
-|.3|right|
-|.4|left|
-|.5|back|
-|.6|up|
-|.7|down|
+|Port|Function|Port|Function|
+|---|---|---|---|
+|.0|vector*|.8||
+|.1||.9||
+|.2|front|.a||
+|.3|right|.b||
+|.4|left|.c||
+|.5|down|.d||
+|.6||.e||
+|.7||.f|divider|
 
 
-This device allows the UXN computer to receive and send redstone signals in the Minecraft world. This is Minecraft's vanilla system for logic. You can read from a direction to see the current redstone level on that side, and write to it to change the redstone level. The `Redstone/vector` gets queued whenever the input state changes.
+This device allows the UXN computer to receive and send redstone signals in the Minecraft world. This is Minecraft's vanilla system for logic. You can read from a direction to see the current redstone level on that side, and write to it to change the redstone level. When `Redstone/divider` == 0 the `Redstone/vector` gets queued whenever the input state changes. Otherwise, `Redstone/divider` will act as a tick divider: for instance 1 results in `Redstone/vector*` being evaluated every tick, while 2 results in it being evaluated every *other* tick. Where a tick is Minecraft's ticks, which happen at a rate of 20Hz. This is slightly different from Redstone ticks, which occur at half the rate (10Hz). Updating redstone at a rate faster than that is unreliable.
 
 ## Multiplexer
 |Port|Function|Port|Function|
