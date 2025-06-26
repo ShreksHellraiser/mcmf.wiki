@@ -30,6 +30,7 @@ This implements the Varvara standard [Datetime](https://wiki.xxiivv.com/site/var
 |.6||.e||
 |.7|divider|.f||
 
+`|90 @Redstone &vector $2 &front $1 &right $1 &left $1 &down $1 &pad $1 &divider $1`
 
 This device allows the UXN computer to receive and send redstone signals in the Minecraft world. This is Minecraft's vanilla system for logic. You can read from a direction to see the current redstone level on that side, and write to it to change the redstone level. When `Redstone/divider` == 0 the `Redstone/vector` gets queued whenever the input state changes. Otherwise, `Redstone/divider` will act as a tick divider: for instance 1 results in `Redstone/vector*` being evaluated every tick, while 2 results in it being evaluated every *other* tick. Where a tick is Minecraft's ticks, which happen at a rate of 20Hz. This is slightly different from Redstone ticks, which occur at half the rate (10Hz). Updating redstone at a rate faster than that is unreliable.
 
